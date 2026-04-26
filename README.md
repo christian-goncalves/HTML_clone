@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Implant Leads
 
-## Getting Started
+Landing page em Next.js para captacao de pacientes qualificados de implante, com CTA direto para WhatsApp.
 
-First, run the development server:
+## Requisitos
+
+- Node.js compatível com Next.js 16
+- npm
+
+## Desenvolvimento
+
+Instale as dependências:
+
+```bash
+npm install
+```
+
+Rode o servidor local:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Validação
 
-## Learn More
+Rode os checks antes de commit ou deploy:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+npm run build
+git diff --check
+git status --short
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Validação pelo celular
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Rode o servidor aceitando conexões da rede local:
 
-## Deploy on Vercel
+```bash
+npm run dev -- --hostname 0.0.0.0
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Descubra o IP local do computador:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+ip -4 addr
+```
+
+No celular, conectado ao mesmo Wi-Fi, acesse:
+
+```text
+http://IP_DO_COMPUTADOR:3000
+```
+
+Valide a primeira dobra, imagens, ausência de overflow horizontal e o botão de WhatsApp.
+
+## Deploy na Vercel
+
+Ao publicar este app como raiz do repositório `christian-goncalves/HTML_clone`, a Vercel deve detectar Next.js automaticamente.
+
+- Framework Preset: Next.js
+- Build Command: `npm run build`
+- Output Directory: padrão do Next.js
+
+Não commitar `.next/`, `node_modules/`, `.env*`, `.vercel/` ou `next-env.d.ts`.
